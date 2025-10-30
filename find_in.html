@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html data-ng-app="findApp">
+<head>
+    <title>Find In - for searching</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="http://ajax.googleapis.com/ajax/libs/angularjs/1.2.14/angular.min.js"></script>
+</head>
+<body>
+    <div data-ng-controller="findController" id="findMe" class="layout">
+        <div class="pageTitle">Find<span class="titleSndHalf">(in)</span></div>
+        <div class="search-container">
+            <input type="text" id="varKeyword" name="varKeyword" data-ng-model="name" placeholder="Type or speak to search..." />
+        </div>
+        <div class="greyTxt">eg., google, search</div>
+        <div id="voiceStatus" class="voice-status"></div>
+        <br />
+        <div class="lineSprtr"></div>
+        <ul>
+            <li data-ng-repeat="val in urls | filter:name"><a target="_blank" href="{{val.url}}">{{val.name}}</a><br />{{val.url}}</li>
+        </ul>
+    </div>
+    <script>
+        var findApp = angular.module('findApp', []);
+        findApp.controller('findController', function ($scope) {
+            $scope.urls = [
+                { name: 'Google | Search Engine', url: 'https://www.google.com/' }
+            ];
+        });
+    </script>
+</body>
+</html>
